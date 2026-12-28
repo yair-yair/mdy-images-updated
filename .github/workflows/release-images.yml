@@ -59,18 +59,18 @@ jobs:
             ["מעשר שני"]="maaser-sheni" ["חלה"]="challah" ["ערלה"]="orlah" ["ביכורים"]="bikkurim"
 
             ["שבת"]="shabbat" ["עירובין"]="eruvin" ["פסחים"]="pesachim" ["שקלים"]="shekalim"
-            ["יומא"]="yoma" ["סוכה"]="sukkah" ["ביצה"]="beitzah" ["ראש השנה"]="rosh-hashanah"
-            ["תענית"]="taanit" ["מגילה"]="megillah" ["מועד קטן"]="moed-katan" ["חגיגה"]="chagigah"
+            ["יומא"]="yoma" ["סוכה"]="sukkah" ["ביצה"]="beitzah" ["ראש השנה"]="roshhashanah"
+            ["תענית"]="taanit" ["מגילה"]="megillah" ["מועד קטן"]="moedkatan" ["חגיגה"]="chagigah"
 
             ["יבמות"]="yevamot" ["כתובות"]="ketubot" ["נדרים"]="nedarim" ["נזיר"]="nazir"
             ["סוטה"]="sotah" ["גיטין"]="gittin" ["קידושין"]="kiddushin"
 
-            ["בבא קמא"]="bava-kamma" ["בבא מציעא"]="bava-metzia" ["בבא בתרא"]="bava-batra"
+            ["בבא קמא"]="bavakamma" ["בבא מציעא"]="bavametzia" ["בבא בתרא"]="bavabatra"
             ["סנהדרין"]="sanhedrin" ["מכות"]="makkot" ["שבועות"]="shevuot" ["עדיות"]="eduyot"
-            ["עבודה זרה"]="avodah-zarah" ["אבות"]="avot" ["הוריות"]="horayot"
+            ["עבודה זרה"]="avodahzarah" ["אבות"]="avot" ["הוריות"]="horayot"
 
             ["זבחים"]="zevachim" ["מנחות"]="menachot" ["חולין"]="chullin" ["בכורות"]="bechorot"
-            ["ערכין"]="arachin" ["תמורה"]="temurah" ["כריתות"]="keritot" ["מעילה"]="meilah"
+            ["ערכין"]="erachin" ["תמורה"]="temurah" ["כריתות"]="keritot" ["מעילה"]="meilah"
             ["תמיד"]="tamid" ["מידות"]="middot" ["קינים"]="kinnim"
 
             ["כלים"]="keilim" ["אהלות"]="oholot" ["נגעים"]="negaim" ["פרה"]="parah"
@@ -153,6 +153,9 @@ jobs:
           fi
 
           rm -rf "$STAGE"
+
+          # שם ישן שממשיך להתפרסם לצד החדש
+          if [ -f dist/masechet-erachin.zip ]; then cp dist/masechet-erachin.zip dist/masechet-arachin.zip; fi
 
           echo "== Result =="
           ls -la dist

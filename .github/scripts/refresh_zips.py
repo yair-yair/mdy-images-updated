@@ -14,7 +14,7 @@ import os
 import sys
 import zipfile
 
-from slugs import slug_for
+from slugs import slug_for, write_legacy_copies
 
 ROOT = "מאגר תמונות mdy"
 OUT = "release-assets"
@@ -130,6 +130,9 @@ for seder, ms in affected.items():
     rebuild(f"{OUT}/{slug_for(seder)}.zip", folders, allow_create=False)
     for m in sorted(ms):
         rebuild(f"{OUT}/masechet-{slug_for(m)}.zip", [(seder, m)], allow_create=True)
+
+if not DRY:
+    write_legacy_copies(OUT)
 
 emit_notice("\n".join(REPORT))
 print("סיום" + (" (בדיקה בלבד)" if DRY else ""))

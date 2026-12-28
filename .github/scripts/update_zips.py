@@ -2,7 +2,7 @@ import os
 import subprocess
 import zipfile
 
-from slugs import slug_for
+from slugs import slug_for, write_legacy_copies
 
 os.makedirs("release-assets", exist_ok=True)
 
@@ -78,3 +78,5 @@ for masechet_name, seder_masechet in groups.items():
 
     update_zip_with(main_zip, img_path)
     print(f"Updated {main_zip} (מסכת {masechet_name})")
+
+write_legacy_copies("release-assets")
