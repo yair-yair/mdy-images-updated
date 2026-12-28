@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "$ROOT" compress_progress.log compress_progress_resize.log compress_errors.log compress_errors_resize.log 2>/dev/null || true
+          git add "$ROOT" compress_progress_resize.log compress_errors_resize.log 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-compress images before building download archives [skip ci]"
             git push
